@@ -1,0 +1,48 @@
+// _header.scss - Styles spécifiques au header
+
+// == Variables locales pour le header ==
+$header-bg: $tertiary;
+$navbar-brand-logo-height: 48px;
+
+// Container pour la barre de navigation
+header#main-header .navbar-nav {
+  position: relative;
+}
+
+// Styles pour tous les liens de navigation
+header#main-header .nav-link {
+  position: relative;
+  padding-left: 12px;
+  padding-right: 12px;
+  transition: color 0.3s ease;
+  
+  // Au hover, changer la couleur
+  &:hover {
+    color: darken($dark, 4%);
+  }
+}
+
+// Styles pour le lien actif
+header#main-header .nav-link.active {
+  color: darken($dark, 4%);
+  background-color: $quaternary;
+}
+
+// Barre mobile qui glisse sous les liens
+header#main-header .nav-slider-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background-color: $primary;
+  border-radius: 2px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
+  width: 0;
+  opacity: 0;
+  
+  // Animation d'apparition
+  &.active {
+    opacity: 1;
+  }
+}

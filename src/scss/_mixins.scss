@@ -1,0 +1,96 @@
+// _mixins.scss - Mixins réutilisables
+
+// == Mixins d'animation ==
+@mixin float-animation($duration: 15s, $translate: -15px) {
+  animation: float $duration ease-in-out infinite;
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY($translate);
+    }
+  }
+}
+
+@mixin pulse-animation($duration: 3s, $scale: 1.05) {
+  animation: pulse $duration ease-in-out infinite;
+  
+  @keyframes pulse {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale($scale);
+    }
+  }
+}
+
+@mixin color-pulse($color1, $color2, $duration: 5s) {
+  animation: colorPulse $duration ease-in-out infinite;
+  
+  @keyframes colorPulse {
+    0%, 100% {
+      fill: $color1;
+    }
+    50% {
+      fill: $color2;
+    }
+  }
+}
+
+@mixin rotate-animation($duration: 25s) {
+  transform-origin: center;
+  animation: rotate $duration linear infinite;
+  
+  @keyframes rotate {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+// == Mixins utilitaires ==
+@mixin center-flex {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin absolute-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+// Note: Les mixins responsive sont déjà fournis par Bootstrap
+// Utilisez @include media-breakpoint-up() et @include media-breakpoint-down() directement
+
+// == Mixins pour les boutons personnalisés ==
+@mixin custom-button-variant($background, $border: $background, $hover-background: darken($background, 7.5%), $hover-border: darken($border, 10%)) {
+  background-color: $background;
+  border-color: $border;
+  
+  &:hover {
+    background-color: $hover-background;
+    border-color: $hover-border;
+  }
+  
+  &:focus,
+  &.focus {
+    background-color: $hover-background;
+    border-color: $hover-border;
+    box-shadow: 0 0 0 0.2rem rgba($background, 0.25);
+  }
+  
+  &:active,
+  &.active {
+    background-color: darken($background, 10%);
+    border-color: darken($border, 12.5%);
+  }
+}

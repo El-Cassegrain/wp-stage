@@ -1,0 +1,69 @@
+// _variables.scss - Variables personnalisées Bootstrap
+
+// == Couleurs personnalisées ==
+$primary: #9108e1;
+$secondary: #403e41;
+$tertiary: #fcfafd;
+$quaternary: #f8e9ff;
+$dark: #272828;
+$light: #f7f4f9;
+
+// Ajout de tertiary aux couleurs Bootstrap
+$custom-colors: (
+  "tertiary": $tertiary,
+  "quaternary": $quaternary
+);
+
+/** Main font family **/
+$main-font-family: 'Nunito', sans-serif;
+
+// == Variables Bootstrap à surcharger ==
+// Couleurs principales
+$primary: $primary !default;
+$secondary: $secondary !default;
+
+// Espacements
+$spacer: 1rem !default;
+$spacers: (
+  0: 0,
+  1: $spacer * 0.25,
+  2: $spacer * 0.5,
+  3: $spacer,
+  4: $spacer * 1.5,
+  5: $spacer * 3,
+  6: $spacer * 4,
+  7: $spacer * 5
+) !default;
+
+// Responsive breakpoints
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1400px
+) !default;
+
+// Container max-widths
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+  xxl: 1320px
+) !default;
+
+// == Composants ==
+// Boutons
+$btn-padding-y: 0.5rem !default;
+$btn-padding-x: 1rem !default;
+$btn-border-radius: 0.375rem !default;
+
+// Navbar
+$navbar-padding-y: 1rem !default;
+$navbar-brand-margin-end: 1rem !default;
+
+// Bordures
+$border-width: 1px !default;
+$border-color: #dee2e6 !default;
